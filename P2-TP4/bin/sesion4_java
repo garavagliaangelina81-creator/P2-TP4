@@ -1,0 +1,46 @@
+import java.io*;
+import java.nio.file.*;
+
+public class sesion4{
+
+    public static void main(String [] args) {
+        System.out.println("Ejercicio 4.1: ");
+
+        //Primero creamos el archivo personas
+        crearArchivo();
+
+        //Luego leemos el archivo
+        leerArchivo();
+    }
+
+    //Metodo para crear el archivo peronas
+    static void crecarArchivo(){
+        try (BufferWriter bw = new bufferedWriter(new FileWriter("personas.txt"))) {
+            bw.write("Juan, 25");
+            bw.newLine();
+            bw.write("Ana, 30");
+            bw.newLine();
+            bw.write("Luis, 22");
+            System.out.println("Archivo creado exitosamente");
+        } catch (IOException e) {
+            System.out.println("Error al crear el archivo: " + e.getMessage());
+        }
+
+        //Ejercicio 4.1 (Manejo de archivos con try-wth-resources):
+        static void leerArchivo(){
+            System.out.println("Ejercicio 4.1: ");
+
+            //el bufferdReader se cierra automaticamentte al terminar el bloque try, incluso si ocurre una excepcion
+            try (BufferedReader br = new BufferedReader(new FileReader("personas.txt"))) {
+                String linea;
+                while ((linea = br.readLine()) != null) {
+                    System.out.println(linea);
+                }
+            }
+            }
+        }
+    }
+
+
+    }
+}
